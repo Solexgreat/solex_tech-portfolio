@@ -1,16 +1,21 @@
 .app__navbar.light {
-    width: 100%;
+    width: calc(100% - 2rem);
+    max-width: 1280px;
 
     display: flex;
     justify-content: space-between;
     align-items: center;
 
-    padding: 1rem 2rem;
+    padding: 0.75rem 1.5rem;
     background: rgba(255, 255, 255, 0.72 );
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
     border: 1px solid rgba(255,255, 255, 0.18);
     position: fixed;
+    top: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 999px;
     z-index: 100;
 
     .app__navbar-links li a {
@@ -24,18 +29,23 @@
 }
 
 .app__navbar.dark {
-    width: 100%;
+    width: calc(100% - 2rem);
+    max-width: 1280px;
 
     display: flex;
     justify-content: space-between;
     align-items: center;
 
-    padding: 1rem 2rem;
+    padding: 0.75rem 1.5rem;
     background: rgba(0, 0, 0, 0.25 );
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
     border: 1px solid rgba(255,255, 255, 0.18);
     position: fixed;
+    top: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 999px;
     z-index: 100;
 
     .app__navbar-links li a {
@@ -69,6 +79,14 @@
     }
 }
 
+@media screen and (max-width: 450px) {
+    .app__navbar.light,
+    .app__navbar.dark {
+        width: calc(100% - 1rem);
+        padding: 0.55rem 0.8rem;
+    }
+}
+
 .app__navbar-links {
     flex: 1;
     display: flex;
@@ -80,6 +98,7 @@
     li{
         margin: 0 1rem;
         cursor: pointer;
+        position: relative;
 
         flex-direction: column;
 
@@ -108,13 +127,101 @@
         }
 
         &:hover {
-        div {
-            background: var( --secondary-color);
+            div {
+                background: var( --secondary-color);
+            }
         }
     }
+}
+
+.app__navbar-blog-link {
+    &:hover,
+    &:focus-within {
+        .app__navbar-blog-dropdown {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translate(-50%, 0);
+            visibility: visible;
+        }
+    }
+}
+
+.app__navbar-links li .app__navbar-blog-trigger {
+    align-items: center;
+    display: inline-flex !important;
+    flex-direction: row !important;
+    gap: 0.2rem;
+    white-space: nowrap;
+
+    svg {
+        display: inline-block;
+        flex: 0 0 auto;
+        height: 1rem;
+        width: 1rem;
+    }
+}
+
+.app__navbar-blog-dropdown {
+        background: var(--white-color);
+        border: 1px solid rgba(15, 125, 255, 0.15);
+        border-radius: 8px;
+        box-shadow: 0 14px 30px rgba(15, 23, 42, 0.14);
+        left: 50%;
+        list-style: none;
+        min-width: 245px;
+        opacity: 0;
+        padding: 0.5rem;
+        pointer-events: none;
+        position: absolute;
+        top: calc(100% + 0.75rem);
+        transform: translate(-50%, 6px);
+        transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+        visibility: hidden;
+        z-index: 10;
+
+        &::before {
+            content: '';
+            height: 0.75rem;
+            left: 0;
+            position: absolute;
+            right: 0;
+            top: -0.75rem;
+        }
+
+        li {
+            margin: 0;
+            width: 100%;
+
+            a {
+                border-radius: 5px;
+                color: var(--black-color) !important;
+                display: block;
+                font-size: 0.72rem;
+                line-height: 1.35;
+                padding: 0.65rem 0.75rem;
+                text-transform: none;
+                text-decoration: underline;
+                text-underline-offset: 0.2rem;
+
+                &:hover,
+                &:focus-visible {
+                    background: rgba(15, 125, 255, 0.08);
+                    color: var(--secondary-color) !important;
+                }
+            }
+        }
+}
+
+@media screen and (max-width: 900px) {
+    .app__navbar-blog-dropdown {
+        display: none;
     }
 
-    @media screen and (max-width: 900px) {
+    .app__navbar-blog-trigger svg {
+        display: none;
+    }
+
+    .app__navbar-links {
         display: none;
     }
 }
@@ -195,6 +302,32 @@
 
             li {
                 margin: 1rem;
+            }
+
+            .app__navbar-mobile-blog {
+                align-items: flex-start;
+                display: flex;
+                flex-direction: column;
+                gap: 0.25rem;
+                width: calc(100% - 2rem);
+
+                > ul {
+                    display: flex;
+                    height: auto;
+                    margin: 0.25rem 0 0 0.75rem;
+                    width: calc(100% - 0.75rem);
+
+                    li {
+                        margin: 0.35rem 0;
+                    }
+
+                    a {
+                        font-size: 0.78rem;
+                        text-transform: none;
+                        text-decoration: underline;
+                        text-underline-offset: 0.2rem;
+                    }
+                }
             }
         }
 

@@ -1,18 +1,33 @@
 import './App.scss';
-import {About, Footer, Header, Skills, Testimonial, Work } from './container'
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import {About, Blog, BlogPost, Footer, Header, Skills, Testimonial, Work } from './container'
 import { Navbar } from './components';
 
-function App() {
+const Portfolio = () => {
   return (
-    <div className="app">
-      <Navbar/>
+    <>
       <Header/>
       <About/>
       <Work/>
       <Skills/>
       <Testimonial/>
+      <Blog/>
       <Footer/>
-    </div>
+    </>
+  );
+};
+
+function App() {
+  return (
+    <BrowserRouter>
+      <div className="app">
+        <Navbar/>
+        <Routes>
+          <Route path="/" element={<Portfolio />} />
+          <Route path="/blog/:slug" element={<BlogPost />} />
+        </Routes>
+      </div>
+    </BrowserRouter>
   );
 }
 
